@@ -99,7 +99,6 @@ class Monitor extends Component {
         });
 
 
-        console.log(workflow)
         let exec = Object.keys(status).map((key, i) => {
            if(!streamer.encoders[key] && !streamer.restream[key] && !streamer.captures[key] && !streamer.playouts[key]) {
                 return (

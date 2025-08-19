@@ -98,6 +98,24 @@ class Monitor extends Component {
             }
         });
 
+
+        console.log(workflow)
+        let exec = Object.keys(status).map((key, i) => {
+           if(!streamer.encoders[key] && !streamer.restream[key] && !streamer.captures[key] && !streamer.playouts[key]) {
+                return (
+                    <List key={'exec' + key} divided selection>
+                        <List.Item key={key}>
+                            <Label key={key} color={status[key] ? 'green' : 'red'} horizontal>
+                                {status[key] ? 'Online' : 'Offline'}
+                            </Label>
+                            {key}
+                        </List.Item>
+                    </List>
+                )
+            }
+        });
+
+
         let cpr = Object.keys(streamer).map((key, i) => {
             if(key.match(/^(captures|playouts)$/)) {
                 return (
@@ -179,7 +197,7 @@ class Monitor extends Component {
 
 
         let content = (
-            <Grid columns={5} divided>
+            <Grid columns={6} divided>
                 <Grid.Row>
                     <Grid.Column>
                         <Message>Shdiur</Message>
@@ -195,6 +213,9 @@ class Monitor extends Component {
                     </Grid.Column>
                     <Grid.Column>
                         <Message>Janus</Message>
+                    </Grid.Column>
+                    <Grid.Column>
+                        <Message>Exec</Message>
                     </Grid.Column>
                 </Grid.Row>
                 <Grid.Row stretched>
@@ -212,6 +233,9 @@ class Monitor extends Component {
                     </Grid.Column>
                     <Grid.Column>
                         <Message>{jns}</Message>
+                    </Grid.Column>
+                    <Grid.Column>
+                        <Message>{exec}</Message>
                     </Grid.Column>
                 </Grid.Row>
             </Grid>
